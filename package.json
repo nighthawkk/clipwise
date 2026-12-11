@@ -1,0 +1,14 @@
+{
+  "name": "clipwise-extension",
+  "version": "1.0.0",
+  "description": "Clipwise — Chrome extension for discovering promo codes, live offers, and official deals for the active or entered website.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "python3 scripts/package_extension.py",
+    "icons": "python3 scripts/generate_icons.py",
+    "demo": "python3 scripts/record_demo.py",
+    "store-kit": "python3 scripts/build_store_kit.py"
+  },
+  "license": "MIT"
+}

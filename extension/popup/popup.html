@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipwise — Coupon & Offer Finder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell" id="popup-shell">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand-lockup">
+        <img src="../icons/icon32.png" alt="" class="brand-icon" width="24" height="24">
+        <div class="brand-titles">
+          <h1 class="brand-name">Clipwise</h1>
+          <span class="target-subtitle" id="target-subtitle">Ready to find deals</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          id="toggle-add-code-btn"
+          class="icon-btn"
+          type="button"
+          title="Add a promo code"
+          aria-label="Add a promo code"
+          aria-expanded="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.25V12.75M3.25 8H12.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button
+          id="refresh-scan-btn"
+          class="icon-btn"
+          type="button"
+          title="Refresh live scan"
+          aria-label="Refresh live scan"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.25 8A5.25 5.25 0 1 1 11.7 4.28M13.25 2.75V5.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          id="open-options-btn"
+          class="icon-btn"
+          type="button"
+          title="Settings &amp; Saved Vault"
+          aria-label="Open Settings and Saved Vault"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.45"/>
+            <path d="M8 1.75V3M8 13V14.25M1.75 8H3M13 8H14.25M3.58 3.58L4.46 4.46M11.54 11.54L12.42 12.42M12.42 3.58L11.54 4.46M4.46 11.54L3.58 12.42" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Website / Brand Search Bar -->
+    <section class="search-section" aria-label="Search any website or store">
+      <form id="site-search-form" class="search-form" autocomplete="off">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.2" cy="7.2" r="4.7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.7 10.7L13.75 13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="site-search-input"
+            class="search-input"
+            type="text"
+            placeholder="Enter website or store (e.g. nike.com)"
+            aria-label="Enter website URL, domain, or store name"
+            aria-autocomplete="list"
+            aria-controls="autocomplete-list"
+          >
+          <button
+            id="clear-search-btn"
+            class="search-clear-btn hidden"
+            type="button"
+            aria-label="Clear search"
+            title="Clear"
+          >×</button>
+        </div>
+        <button id="site-search-submit" class="search-submit-btn" type="submit">Find</button>
+      </form>
+
+      <div id="autocomplete-list" class="autocomplete-dropdown hidden" role="listbox" aria-label="Store suggestions"></div>
+
+      <div id="context-switcher" class="context-switcher hidden">
+        <span id="context-switcher-label" class="context-switcher-label">Viewing entered site</span>
+        <button id="back-to-tab-btn" class="back-to-tab-btn" type="button">Back to tab</button>
+      </div>
+    </section>
+
+    <!-- Add Custom Code Drawer -->
+    <section id="add-code-drawer" class="add-code-drawer hidden" aria-label="Add custom promo code">
+      <form id="add-code-form" class="add-code-form">
+        <div class="drawer-header">
+          <span class="drawer-title">Add code for <strong id="add-code-domain">site</strong></span>
+          <button id="close-add-code-btn" class="drawer-close-btn" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="drawer-grid">
+          <input
+            id="custom-code-input"
+            class="drawer-input drawer-input-mono"
+            type="text"
+            placeholder="CODE (e.g. SAVE20)"
+            maxlength="22"
+            required
+          >
+          <input
+            id="custom-title-input"
+            class="drawer-input"
+            type="text"
+            placeholder="Offer (e.g. 20% off $50+)"
+            maxlength="80"
+          >
+        </div>
+        <div class="drawer-actions">
+          <input
+            id="custom-notes-input"
+            class="drawer-input"
+            type="text"
+            placeholder="Optional notes or exclusions"
+            maxlength="120"
+          >
+          <button id="save-custom-code-btn" class="btn-primary-sm" type="submit">Save Code</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Checkout Action Strip (contextual when promo input detected on active tab) -->
+    <section id="checkout-strip" class="checkout-strip hidden" aria-live="polite">
+      <div class="checkout-strip-info">
+        <span class="checkout-dot" aria-hidden="true"></span>
+        <span id="checkout-strip-text">Promo box detected on page</span>
+      </div>
+      <button id="popup-autotest-btn" class="checkout-test-btn" type="button">Auto-Test Codes</button>
+    </section>
+
+    <!-- Diagnostics & Filters Bar -->
+    <section id="controls-bar" class="controls-bar hidden">
+      <div class="tabs-row" role="tablist" aria-label="Filter offers">
+        <button id="tab-all" class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">
+          All <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button id="tab-codes" class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="code">
+          Codes <span class="tab-count" id="count-codes">0</span>
+        </button>
+        <button id="tab-deals" class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="deal">
+          Deals <span class="tab-count" id="count-deals">0</span>
+        </button>
+        <button id="tab-saved" class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="saved">
+          Saved <span class="tab-count" id="count-saved">0</span>
+        </button>
+      </div>
+
+      <div class="meta-controls-row">
+        <button
+          id="sources-toggle-btn"
+          class="sources-pill"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sources-panel"
+        >
+          <span class="sources-dot" aria-hidden="true"></span>
+          <span id="sources-summary-text">Scanning sources…</span>
+        </button>
+
+        <label class="sort-wrap" for="sort-select">
+          <span class="sr-only">Sort offers by</span>
+          <select id="sort-select" class="sort-select">
+            <option value="best">Best Match</option>
+            <option value="discount">Highest Discount</option>
+            <option value="newest">Newest</option>
+            <option value="worked">Success Rate</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="sources-panel" class="sources-panel hidden"></div>
+    </section>
+
+    <!-- Main Content Feed -->
+    <main id="main-content" class="main-content" aria-live="polite">
+      <!-- Populated dynamically via safe DOM methods in popup.js -->
+    </main>
+
+    <!-- Subtle Status Toast -->
+    <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

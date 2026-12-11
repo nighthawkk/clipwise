@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipwise — Settings &amp; Saved Vault</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon48.png" alt="" width="30" height="30" class="sidebar-logo">
+        <div>
+          <h1 class="sidebar-title">Clipwise</h1>
+          <p class="sidebar-version">Settings &amp; Vault</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Settings sections">
+        <a href="#general" class="nav-link active" data-section="general">General</a>
+        <a href="#sources" class="nav-link" data-section="sources">Discovery Sources</a>
+        <a href="#vault" class="nav-link" data-section="vault">Saved &amp; Custom Vault</a>
+        <a href="#exceptions" class="nav-link" data-section="exceptions">Site Exceptions</a>
+      </nav>
+
+      <div class="sidebar-note">
+        All scans happen locally in your browser with zero tracking cookies or third-party analytics.
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <!-- General -->
+      <section id="general" class="settings-card">
+        <header class="card-header">
+          <h2>General Preferences</h2>
+          <p>Customize appearance, automatic scanning, and in-page checkout assistance.</p>
+        </header>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="theme-select" class="setting-label">Appearance Theme</label>
+            <span class="setting-desc">Choose system default, light porcelain, or dark charcoal.</span>
+          </div>
+          <select id="theme-select" class="control-select">
+            <option value="system">System Default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="region-select" class="setting-label">Shopping Region</label>
+            <span class="setting-desc">Auto-detects India (.in &amp; Indian stores) or pins regional deal communities.</span>
+          </div>
+          <select id="region-select" class="control-select">
+            <option value="auto">Auto-detect</option>
+            <option value="IN">India (IN)</option>
+            <option value="GLOBAL">Global</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="toggle-autoscan" class="setting-label">Auto-scan active website</label>
+            <span class="setting-desc">Automatically check for offers as you browse supported stores.</span>
+          </div>
+          <input id="toggle-autoscan" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="toggle-badge" class="setting-label">Toolbar badge counter</label>
+            <span class="setting-desc">Display the number of discovered offers on the extension icon.</span>
+          </div>
+          <input id="toggle-badge" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="toggle-checkout-helper" class="setting-label">In-page checkout helper</label>
+            <span class="setting-desc">Show a discreet floating pill on checkout pages to auto-test codes.</span>
+          </div>
+          <input id="toggle-checkout-helper" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="cache-ttl-select" class="setting-label">Scan cache lifetime</label>
+            <span class="setting-desc">How long results stay cached before re-fetching live sources.</span>
+          </div>
+          <select id="cache-ttl-select" class="control-select">
+            <option value="5">5 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Cached store results</span>
+            <span class="setting-desc">Clear temporary cached results to force fresh live lookups everywhere.</span>
+          </div>
+          <button id="clear-cache-btn" type="button" class="btn-outline">Clear Scan Cache</button>
+        </div>
+      </section>
+
+      <!-- Discovery Sources -->
+      <section id="sources" class="settings-card">
+        <header class="card-header">
+          <h2>Discovery Sources</h2>
+          <p>Select which live and offline sources Clipwise queries in parallel.</p>
+        </header>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-onpage" class="setting-label">Current Page Scanner</label>
+            <span class="setting-desc">Extracts visible promo banners, announcements, and Schema.org offers on the tab.</span>
+          </div>
+          <input id="prov-onpage" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-merchant" class="setting-label">Merchant Official Website</label>
+            <span class="setting-desc">Scans the merchant homepage and official /deals or /coupons pages.</span>
+          </div>
+          <input id="prov-merchant" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-slickdeals" class="setting-label">Slickdeals Live Feed</label>
+            <span class="setting-desc">Queries public Slickdeals RSS search results for global/US store codes and deals.</span>
+          </div>
+          <input id="prov-slickdeals" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-desidime" class="setting-label">DesiDime India Deals</label>
+            <span class="setting-desc">Queries DesiDime deals feed when scanning Indian shopping websites.</span>
+          </div>
+          <input id="prov-desidime" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-reddit" class="setting-label">Reddit Deal Communities</label>
+            <span class="setting-desc">Searches global or Indian deal &amp; coupon subreddits based on store region.</span>
+          </div>
+          <input id="prov-reddit" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-catalog" class="setting-label">Official Store Programs Catalog</label>
+            <span class="setting-desc">Built-in offline guide for student, military, welcome, and free-shipping programs.</span>
+          </div>
+          <input id="prov-catalog" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-vault" class="setting-label">Personal Vault Codes</label>
+            <span class="setting-desc">Includes custom promo codes you saved for any website.</span>
+          </div>
+          <input id="prov-vault" type="checkbox" class="toggle-switch">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prov-customfeed" class="setting-label">Custom JSON Feed</label>
+            <span class="setting-desc">Optional external HTTPS JSON feed for team or self-hosted coupon lists.</span>
+          </div>
+          <input id="prov-customfeed" type="checkbox" class="toggle-switch">
+        </div>
+
+        <form id="custom-feed-form" class="feed-form">
+          <label for="custom-feed-url" class="setting-label">Custom Feed HTTPS URL</label>
+          <div class="feed-input-row">
+            <input
+              id="custom-feed-url"
+              type="url"
+              class="text-input"
+              placeholder="https://example.com/clipwise-offers.json"
+            >
+            <button id="save-feed-url-btn" type="submit" class="btn-primary">Save URL</button>
+          </div>
+          <p class="schema-hint">
+            Expected JSON array: <code>[{"domain":"nike.com","code":"SAVE20","title":"20% off $100+"}]</code>
+          </p>
+        </form>
+      </section>
+
+      <!-- Saved & Custom Vault -->
+      <section id="vault" class="settings-card">
+        <header class="card-header card-header-split">
+          <div>
+            <h2>Saved &amp; Custom Vault</h2>
+            <p>Manage bookmarked offers and custom promo codes across all websites.</p>
+          </div>
+          <div class="vault-io-actions">
+            <button id="export-vault-btn" type="button" class="btn-outline">Export JSON</button>
+            <label class="btn-outline file-btn">
+              Import JSON
+              <input id="import-vault-input" type="file" accept="application/json" hidden>
+            </label>
+          </div>
+        </header>
+
+        <form id="vault-add-form" class="vault-add-form">
+          <input id="vault-domain-input" type="text" class="text-input" placeholder="Store domain (e.g. nike.com)" required>
+          <input id="vault-code-input" type="text" class="text-input mono-input" placeholder="CODE" maxlength="22" required>
+          <input id="vault-title-input" type="text" class="text-input" placeholder="Discount / title (e.g. 20% off)">
+          <button id="vault-add-submit" type="submit" class="btn-primary">Add Code</button>
+        </form>
+
+        <div class="vault-filter-bar">
+          <input id="vault-search-input" type="search" class="text-input" placeholder="Filter saved items by store, title, or code…">
+          <span id="vault-count-label" class="vault-count">0 items</span>
+        </div>
+
+        <div id="vault-list" class="vault-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Site Exceptions -->
+      <section id="exceptions" class="settings-card">
+        <header class="card-header">
+          <h2>Site Exceptions (Muted Domains)</h2>
+          <p>Clipwise will skip automatic scanning and hide the floating checkout widget on these domains.</p>
+        </header>
+
+        <form id="mute-domain-form" class="feed-input-row">
+          <input id="mute-domain-input" type="text" class="text-input" placeholder="Enter domain to mute (e.g. example.com)" required>
+          <button id="mute-domain-btn" type="submit" class="btn-outline">Mute Site</button>
+        </form>
+
+        <div id="muted-list" class="muted-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="options-toast" class="options-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

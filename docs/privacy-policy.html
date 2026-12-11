@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Clipwise Chrome Extension</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --muted-bg: #F3F0EA;
+      --border: #E6E2DA;
+      --ink: #181A1F;
+      --ink-sub: #525866;
+      --accent: #1B7D58;
+      --accent-soft: #E6F4EE;
+      --accent-ink: #12583D;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141619;
+        --surface: #1D2025;
+        --muted-bg: #242830;
+        --border: #2D313A;
+        --ink: #F3F2EE;
+        --ink-sub: #B4BAC4;
+        --accent: #34B380;
+        --accent-soft: #163226;
+        --accent-ink: #84E4BD;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0 4px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--ink-sub);
+      font-size: 14px;
+    }
+    h2 {
+      margin: 26px 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    p, li {
+      color: var(--ink-sub);
+    }
+    strong { color: var(--ink); }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:hover { color: var(--accent-ink); }
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--muted-bg);
+      color: var(--ink);
+    }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px 18px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">Privacy Policy</span>
+    <h1>Clipwise — Coupon &amp; Offer Finder</h1>
+    <p class="subtitle">Effective Date: December 2026 · Local-First Browser Extension</p>
+
+    <div class="callout">
+      Summary: Clipwise collects zero personal data, uses zero analytics or tracking cookies, and runs entirely inside your browser.
+    </div>
+
+    <h2>1. Zero Personal Data Collection</h2>
+    <p>
+      Clipwise does not require an account and does not collect, transmit, sell, or rent personally identifiable
+      information (PII), browsing history profiles, payment card numbers, form credentials, or advertising identifiers.
+      We operate no backend tracking servers and embed no third-party analytics or crash-reporting SDKs.
+    </p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>
+      To provide core functionality, Clipwise stores the following non-sensitive preferences and user-saved items
+      strictly inside Chrome's local extension storage (<code>chrome.storage.local</code>) on your device:
+    </p>
+    <ul>
+      <li><strong>User Preferences:</strong> Theme mode (System/Light/Dark), Shopping Region (Auto/India/Global), provider toggles, cache lifetime, and optional custom JSON feed URL.</li>
+      <li><strong>Personal Vault &amp; Actions:</strong> Offers you bookmark, custom promo codes you manually add, your Worked/Failed votes, up to 10 recent searched store domains, and muted site exceptions.</li>
+      <li><strong>Temporary Scan Cache:</strong> Store offer results cached temporarily (default 15 minutes) to minimize redundant requests and automatically pruned every hour.</li>
+    </ul>
+    <p>
+      You can inspect, export as JSON, clear cached scans, or delete any saved item at any time from the
+      <strong>Clipwise Options &amp; Vault</strong> page or by uninstalling the extension.
+    </p>
+
+    <h2>3. Client-Side Network Requests</h2>
+    <p>
+      When you open a store tab (with auto-scan enabled) or manually search for a website in Clipwise, your browser
+      makes direct client-side requests only to:
+    </p>
+    <ul>
+      <li>The store website you are visiting or explicitly searching (to inspect public promotional banners, Schema.org offers, and official <code>/deals</code> or <code>/coupons</code> pages).</li>
+      <li>Enabled public community deal feeds you leave active in Settings (DesiDime RSS, Slickdeals RSS, or Reddit public deal search JSON).</li>
+      <li>An optional custom HTTPS JSON feed URL only if you explicitly configure and enable it in Settings.</li>
+    </ul>
+    <p>
+      Clipwise never attempts to bypass CAPTCHAs, login walls, or rate-limiting pages, and never alters merchant checkout
+      fields unrelated to promo codes (explicitly skipping CVV, card, ZIP/postal, pincode, GSTIN, PAN, and UPI inputs).
+    </p>
+
+    <h2>4. Chrome Permissions Explained</h2>
+    <ul>
+      <li><code>activeTab</code> &amp; <code>tabs</code>: Identifies the current web page domain to scan for store offers, display the toolbar offer count badge, and open deal links in new tabs when clicked.</li>
+      <li><code>storage</code>: Saves preferences, temporary scan cache, bookmarked deals, custom codes, and muted domains locally.</li>
+      <li><code>scripting</code>: Injects the promo scanner on demand into already-open tabs after extension install/reload.</li>
+      <li><code>alarms</code>: Periodically removes expired cache entries from local storage.</li>
+      <li><code>contextMenus</code>: Adds right-click shortcuts to find coupons for the current website or a clicked link.</li>
+      <li>Host permissions (<code>https://*/*</code>, <code>http://*/*</code>): Allows scanning whichever store website you visit or search.</li>
+    </ul>
+
+    <h2>5. Contact</h2>
+    <p>
+      If you have questions about this privacy policy or Clipwise's data handling, contact the developer at:
+      <a href="mailto:akdapunk@gmail.com">akdapunk@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
